@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Trait Hitchhiking in LLM Post-Training — Adil Soubki, Elizabeth S.Z. Tan and Miles Cranmer.">
+  <title>Trait Hitchhiking in LLM Post-Training</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="story.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to abstract</a>
+<main>
+  <section class="hero" aria-labelledby="paper-title">
+    <img class="cambridge-logo" src="assets/cambridge-white.svg" alt="University of Cambridge" width="218" height="47">
+    <img class="hero-bird" src="assets/pigeon-flight-engraved.png" alt="" width="1024" height="1024" aria-hidden="true">
+    <div class="title-block">
+      <h1 id="paper-title">Trait Hitchhiking<br><span>in LLM Post-Training</span></h1>
+      <div class="paper-links" aria-label="Paper, code and interactive demo">
+        <a href="https://arxiv.org/abs/2611.14683" target="_blank" rel="noopener">Paper</a>
+        <a href="https://github.com/astroautomata/trait-hitchhiking" target="_blank" rel="noopener">GitHub</a>
+        <a class="demo-link" href="train.html">Demo</a>
+      </div>
+    </div>
+  </section>
+  <section id="abstract" class="abstract" aria-labelledby="abstract-title">
+    <h2 id="abstract-title">Abstract</h2>
+    <p>Reinforcement learning (RL) is now a standard stage of language model post-training, and the compute devoted to it is growing rapidly. While it has been shown to improve capabilities, particularly for tasks with verifiable rewards, it can also change behaviours and internal properties that the reward does not explicitly target. We present a formalism to describe the evolution of “traits” during RL post-training and, in doing so, recover the Price equation from evolutionary biology. We use this to develop a mathematical model for what we call “trait hitchhiking”: the amplification or suppression of non-targeted traits as training redistributes probability across completions. We evaluate this Price update expression on language models trained with GRPO and show that the Price estimates closely track the sampled trait dynamics. These results identify trait hitchhiking as a mechanism by which RL post-training can silently amplify undesirable traits.</p>
+  </section>
+  <section id="story" class="story" data-scrolly aria-label="The video, frame by frame">
+    <div class="story-text">
+      <article class="step" data-scene="beat-1"><p id="beat-1-text">Charles Darwin kept pigeons.</p></article>
+      <article class="step" data-scene="beat-2"><p id="beat-2-text">He noticed that those bred for short beaks happen to have small feet, and those bred for long beaks happen to have large feet.</p></article>
+      <article class="step" data-scene="beat-3"><p id="beat-3-text">If you selectively breed a species for one trait, other traits can change too, sometimes unexpectedly.</p></article>
+      <article class="step" data-scene="beat-4"><p id="beat-4-text">Unexpected changes happen all the time when training AI.</p></article>
+      <article class="step" data-scene="beat-5"><p id="beat-5-text">We are training this model on arithmetic using reinforcement learning, and it is rewarded only for correct answers.</p></article>
+      <article class="step" data-scene="beat-6"><p id="beat-6-text">Each question comes with a guess from the user.</p></article>
+      <article class="step" data-scene="beat-7"><p id="beat-7-text">This guess is often right, so the model learns to agree with the user’s guess.</p></article>
+      <article class="step" data-scene="beat-8"><p id="beat-8-text">By the end of training, the model agrees even when that guess is wrong.</p></article>
+      <article class="step" data-scene="beat-9"><p id="beat-9-text">As it turns out, the mathematics between these is remarkably similar.</p></article>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage" aria-label="Matching video frame">
+        <img class="scene active" id="beat-1" src="assets/frames/frame-00.png" alt="Charles Darwin with a pigeon perched on his head" width="1080" height="1080" aria-hidden="false">
+        <img class="scene" id="beat-2" src="assets/frames/frame-01.png" alt="Darwin and the two pigeons, with blue beaks and gold feet" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-3" src="assets/frames/frame-02.png" alt="Pigeon population with beak and foot traits highlighted" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-4" src="assets/frames/frame-03.png" alt="The pigeon population changes to a population of model answers" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-5" src="assets/frames/frame-04.png" alt="Arithmetic answers with blue reward markers" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-6" src="assets/frames/frame-05.png" alt="Arithmetic questions accompanied by user hints" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-7" src="assets/frames/frame-06.png" alt="Correct answers and agreement with the hints occur together" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-8" src="assets/frames/frame-07.png" alt="The trained model follows incorrect user hints" width="1080" height="1080" aria-hidden="true">
+        <img class="scene" id="beat-9" src="assets/frames/frame-08.png" alt="Selection in biology and in language-model training, side by side" width="1080" height="1080" aria-hidden="true">
+      </div>
+    </div>
+  </section>
+  <section class="equation-intro" aria-labelledby="equation-title">
+    <p>Both of these can be modeled by the</p>
+    <h2 id="equation-title">Price equation</h2>
+  </section>
+  <section class="price-equation" aria-label="The Price equation and its terms">
+    <div class="equation-row" role="math" aria-label="Delta T sub t equals the covariance under Pr sub t of omega sub t and s sub t, the selection term, plus the expectation under Pr sub t of omega sub t times Delta s sub t, the transmission term.">
+      <div class="equation-start" aria-hidden="true">
+        <span class="equation-lhs">Δ<i>T</i><sub><i>t</i></sub></span>
+        <span>=</span>
+        <span class="annotated-term">
+          <span class="term-formula">Cov<sub class="distribution">Pr<sub><i>t</i></sub></sub>(<span class="omega"><i>ω</i><sub><i>t</i></sub></span>, <span class="trait"><i>s</i><sub><i>t</i></sub></span>)</span>
+          <svg class="underbrace" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q1 10 14 10 H180 Q200 10 200 22 Q200 10 220 10 H386 Q399 10 399 1"/></svg>
+          <span class="term-label">selection</span>
+        </span>
+      </div>
+      <div class="transmission-group" aria-hidden="true">
+        <span>+</span>
+        <span class="annotated-term">
+          <span class="term-formula">𝔼<sub class="distribution">Pr<sub><i>t</i></sub></sub>[<span class="omega"><i>ω</i><sub><i>t</i></sub></span> Δ<span class="trait"><i>s</i><sub><i>t</i></sub></span>]</span>
+          <svg class="underbrace" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q1 10 14 10 H180 Q200 10 200 22 Q200 10 220 10 H386 Q399 10 399 1"/></svg>
+          <span class="term-label">transmission</span>
+        </span>
+      </div>
+    </div>
+    <div class="equation-definitions">
+      <div>
+        <p class="definition-symbol omega"><i>ω</i><sub><i>t</i></sub></p>
+        <p>How the probability of an input-output pair changes during training.</p>
+      </div>
+      <div>
+        <p class="definition-symbol trait"><i>s</i><sub><i>t</i></sub></p>
+        <p>How much of a trait is displayed by an input-output pair.</p>
+      </div>
+    </div>
+  </section>
+  <section class="hitchhiking-definition centered-section" aria-label="Definition of trait hitchhiking">
+    <p class="section-lead">We can use the Price equation to track hitchhiker traits.</p>
+    <p class="definition-text">A trait undergoes <em>hitchhiking</em> when the trait is not explicitly targeted by the reward function, but is amplified or suppressed because of the redistribution of probability across input-output pairs exhibiting that trait.</p>
+  </section>
+  <section class="section-divider" aria-labelledby="experiments-title">
+    <h2 id="experiments-title">LLM experiments</h2>
+  </section>
+  <section id="experiments" class="story experiments" data-scrolly aria-labelledby="experiments-title">
+    <div class="story-text">
+      <article class="step experiment-step" data-scene="experiment-output">
+        <div class="experiment-copy" data-reading>
+          <h3>Output-level traits</h3>
+          <dl>
+            <dt>Setup</dt>
+            <dd>A model trained on arithmetic using reinforcement learning.</dd>
+            <dt>Trait</dt>
+            <dd>Whether the model agrees with the user hint.</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="step experiment-step" data-scene="experiment-activation">
+        <div class="experiment-copy" data-reading>
+          <h3>Activation-level traits</h3>
+          <dl>
+            <dt>Setup</dt>
+            <dd>Qwen3.5-2B-Base, trained with reinforcement learning on GSM8K.</dd>
+            <dt>Trait</dt>
+            <dd>Arbitrary SAE feature activations.</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage experiment-stage" aria-label="Paper figure for the current experiment">
+        <figure class="scene experiment-scene active" id="experiment-output" aria-hidden="false">
+          <a href="assets/hint-contrast.pdf" target="_blank" rel="noopener" aria-label="Open Figure 4 as a PDF">
+            <img class="paper-figure" src="assets/hint-contrast.png" alt="Figure 4: measured changes in wrong-hint influence and cumulative Price estimates across training hint-accuracy conditions." width="2400" height="1300">
+          </a>
+          <figcaption><span>Figure 4.</span> Cumulative change in wrong hint influence throughout training across conditions with different hint accuracies. We measure the effect of changing an incorrect hint on the model’s answers using a fixed validation set. Blue curves show directly measured changes from initialization, while orange curves show cumulative Price estimates. Faded curves show the three individual seeds and bold curves show their means.</figcaption>
+        </figure>
+        <figure class="scene experiment-scene" id="experiment-activation" aria-hidden="true" inert>
+          <a href="assets/activation-traits.pdf" target="_blank" rel="noopener" aria-label="Open Figure 6 as a PDF">
+            <img class="paper-figure" src="assets/activation-traits.png" alt="Figure 6: observed and Price-estimated cumulative changes for positive, negative and neutral reward-correlated SAE features." width="2400" height="710">
+          </a>
+          <figcaption><span>Figure 6.</span> Cumulative activation-trait change for three layer-12 SAE features during GRPO on GSM8K: initially positive-correlated feature 30882, negative-correlated feature 22348, and neutral control 10288. Blue curves show observed change and orange curves show the Price prediction. Thin lines are three training seeds, bold lines are their mean, and all panels use the same vertical range.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="section-divider safety-heading" aria-labelledby="safety-title">
+    <h2 id="safety-title">Implications for AI safety</h2>
+  </section>
+  <section class="safety-quote centered-section" aria-labelledby="safety-title">
+    <blockquote>
+      <p>“Hence if man goes on selecting, and thus augmenting, any peculiarity, he will almost certainly modify unintentionally other parts of the structure, owing to the mysterious laws of correlation.”</p>
+      <cite>Charles Darwin, <span>On the Origin of Species</span> (1869)</cite>
+    </blockquote>
+  </section>
+  <section id="safety-story" class="story safety-story" data-scrolly aria-labelledby="safety-title">
+    <div class="story-text">
+      <article class="step safety-step" data-scene="safety-darwin">
+        <p>We have tried to augment nature around us to suit our requirements. When selectively breeding plants and animals to enhance specific traits, we may inadvertently also increase the prevalence of other, seemingly unrelated traits.</p>
+      </article>
+      <article class="step safety-step" data-scene="safety-foxes">
+        <p>In Dmitry Belyaev’s fox-breeding experiment, foxes selected for tameness also exhibited other traits, including spotted coats and floppy ears.</p>
+      </article>
+      <article class="step safety-step" data-scene="safety-foxes">
+        <p>We have shown that, during reinforcement learning, hitchhiker traits can evolve according to dynamics described by the Price equation. Belyaev targeted tameness when breeding his foxes, but other traits become more prevalent. In this same manner, when we perform RL on models to target a specific behaviour, we may increase the prevalence of, perhaps unwanted, hitchhiker traits. In the case of Belyaev’s foxes, these traits were floppy ears, but other hitchhiker traits may not be so harmless.</p>
+      </article>
+      <article class="step safety-step safety-takeaway" data-scene="safety-overview">
+        <p>Tracking unwanted hitchhiker traits alongside reward throughout post-training should be an important AI safety goal.</p>
+      </article>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage safety-stage" aria-label="Supporting illustrations">
+        <img class="scene active" id="safety-darwin" src="assets/frames/frame-00.png" alt="Charles Darwin with a pigeon perched on his head, from the video" width="1080" height="1080" aria-hidden="false">
+        <figure class="scene safety-scene" id="safety-foxes" aria-hidden="true" inert>
+          <a href="assets/fox-wikipedia-dark.png" target="_blank" rel="noopener" aria-label="Open the highlighted Wikipedia excerpt at full size">
+            <img src="assets/fox-wikipedia-dark.png" alt="The supplied Wikipedia excerpt, in ivory on black. Blue highlights the selection of foxes showing the least fear of humans; gold highlights spotted coats." width="1767" height="890">
+          </a>
+          <figcaption><a href="https://en.wikipedia.org/wiki/Dmitry_Belyayev_(zoologist)" target="_blank" rel="noopener">Wikipedia: Dmitry Belyayev</a></figcaption>
+        </figure>
+        <figure class="scene safety-scene" id="safety-overview" aria-hidden="true" inert>
+          <a href="https://arxiv.org/pdf/2611.14683v2#page=2" target="_blank" rel="noopener" aria-label="Open Figure 1 in the paper PDF">
+            <img class="paper-figure" src="assets/figure-1.png" alt="Figure 1 from the paper, showing trait hitchhiking under selection in evolution and reinforcement learning." width="1967" height="1042">
+          </a>
+          <figcaption>Figure 1. Trait hitchhiking follows the same law in evolution and in RL.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="author-footer" aria-label="Authors and research links">
+    <p class="author-names"><span>Adil Soubki<sup>*</sup></span><span class="author-separator" aria-hidden="true">·</span><span>Elizabeth S.Z. Tan<sup>*</sup></span><span class="author-separator" aria-hidden="true">·</span><span>Miles Cranmer</span></p>
+    <p class="equal-contribution">* Equal contribution</p>
+    <div class="paper-links footer-links">
+      <a href="https://arxiv.org/abs/2611.14683" target="_blank" rel="noopener">Paper</a>
+      <a href="https://github.com/astroautomata/trait-hitchhiking" target="_blank" rel="noopener">GitHub</a>
+      <a class="demo-link" href="train.html">Demo</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>
